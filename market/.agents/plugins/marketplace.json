@@ -1,0 +1,5 @@
+{
+  "name":"welcome-codex-local",
+  "interface":{"displayName":"Welcome Codex 本地插件"},
+  "plugins":[{"name":"welcome-codex","source":{"source":"local","path":"./plugins/welcome-codex"},"policy":{"installation":"AVAILABLE","authentication":"ON_USE"},"category":"Productivity"}]
+}

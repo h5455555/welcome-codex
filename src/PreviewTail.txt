@@ -1,0 +1,37 @@
+];
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),slider=document.querySelector('input'),button=document.querySelector('button'),out=document.querySelector('time');
+let start=0,on=false,n=0,animation=0;
+const pics=new Map();
+slider.max=frames.length-1;
+function load(i){
+ if(pics.has(i))return pics.get(i);
+ const img=new Image();
+ img.onload=()=>{if(n===i)paint(i,img)};
+ pics.set(i,img);
+ img.src='data:image/jpeg;base64,'+frames[i][1];
+ return img;
+}
+function paint(i,pic){ctx.drawImage(pic,0,0);canvas.style.opacity=frames[i][0]}
+function draw(i){
+ n=i;
+ const pic=load(i);
+ if(pic.complete&&pic.naturalWidth)paint(i,pic);
+ for(let k=i+1;k<Math.min(frames.length,i+9);k++)load(k);
+ for(let k of pics.keys())if(k<i-3||k>i+9)pics.delete(k);
+ slider.value=i;out.textContent=(i/24).toFixed(1)+' / '+(slider.max/24).toFixed(1)+' s';
+}
+function update(t){
+ if(!on)return;
+ const next=Math.max(0,Math.min(+slider.max,Math.floor((t-start)*.024)));
+ if(n!==next)draw(next);
+ if(n>=slider.max){on=false;button.textContent='重播'}else animation=requestAnimationFrame(update);
+}
+function toggle(){
+ cancelAnimationFrame(animation);
+ on=!on;button.textContent=on?'暂停':'播放';
+ if(on){start=performance.now()-(n>=slider.max?0:n/0.024);animation=requestAnimationFrame(update)}
+}
+slider.oninput=()=>{if(on)toggle();draw(+slider.value)};
+button.onclick=toggle;draw(0);
+Promise.all(Array.from(pics.values(),i=>i.decode())).then(()=>{if(n===0&&!on)toggle()});
+</script></html>

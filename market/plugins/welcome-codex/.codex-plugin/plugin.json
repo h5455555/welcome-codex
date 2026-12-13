@@ -1,0 +1,19 @@
+{
+ "name":"welcome-codex",
+ "version":"1.0.0",
+ "description":"个性化 Codex 冷启动动画，设置欢迎文字、背景、书写效果和性能模式。",
+ "author":{"name":"Welcome Codex"},
+ "skills":"./skills/",
+ "interface":{
+   "displayName":"Welcome Codex 启动动画",
+   "shortDescription":"按 Ctrl + Alt + S 打开动画设置，预览并调整欢迎画面。",
+   "longDescription":"在 Codex 窗口按 Ctrl + Alt + S 打开独立设置面板，也可以让 Codex 打开启动动画设置。支持蓝紫流光、深海星光和暖紫霞光。由当前电脑的本地助手播放，完全退出后重开时生效。关闭插件会停用助手的动画和窗口管理功能。",
+   "developerName":"Welcome Codex",
+   "category":"Productivity",
+   "brandColor":"#5057EF",
+   "composerIcon":"./assets/icon.png",
+   "logo":"./assets/icon.png",
+   "screenshots":["./assets/welcome.png"],
+   "defaultPrompt":["打开 Welcome Codex 启动动画设置","预览我的 Welcome Codex 启动动画"]
+ }
+}
